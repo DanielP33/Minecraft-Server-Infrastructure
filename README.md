@@ -49,13 +49,13 @@ Connect from a matching Java Edition client to `127.0.0.1:25565`. The whitelist 
 python3 scripts/mcctl.py vanilla console
 ```
 
-Run `whitelist add YourMinecraftName` in the server console. Exit the RCON CLI with Ctrl+C. To access the server from another machine, deliberately change `BIND_IP` in the instance's `.env` to an appropriate LAN IP, configure your host firewall, and recreate the stack through `up`. For remote access, prefer a private VPN. No router or firewall configuration is changed automatically.
+Run `whitelist add YourMinecraftName` in the server console. Exit the RCON CLI with Ctrl+C. To access the server from another machine, change `BIND_IP` in the instance's `.env` to an appropriate LAN IP, configure your host firewall, and recreate the stack through `up`. For remote access, prefer a private VPN. No router or firewall configuration is changed automatically.
 
 ## Forge mods
 
 ```bash
 python3 scripts/mcctl.py forge init --mode forge
-# Put compatible, trusted Forge 1.20.1 mod JARs in state/forge/mods/
+# Put compatible Forge 1.20.1 mod JARs in state/forge/mods/
 # Review state/forge/.env and set EULA=TRUE if you agree.
 python3 scripts/mcctl.py forge up
 ```
@@ -93,9 +93,7 @@ python3 scripts/mcctl.py recovered status
 
 The restore tool rejects unsafe archive paths, links, missing world files and an already-existing target. It creates a fresh RCON secret and keeps the original instance intact. Backups are private because they contain game state and configuration; copy them to separate storage for real disaster recovery. See [the full recovery guide](docs/operations.md#recovery).
 
-## Project history
-
-Built from two early Minecraft Docker projects: [Vanilla 1.8.9 and Forge 1.12.2](legacy/README.md). Their original configuration snapshots are preserved for learning; the current deployment is independently configured and authenticated.
+## References
 
 This is an independent infrastructure project, not an official Minecraft product. It uses [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server) and [itzg/mc-backup](https://github.com/itzg/docker-mc-backup). Read the [Minecraft EULA](https://www.minecraft.net/en-us/eula) before launching a server.
 

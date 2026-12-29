@@ -21,7 +21,7 @@ The whitelist stays enabled and online authentication is mandatory. Use the cons
 
 1. After an on-demand backup, inspect the backup directory in the instance. Use a completed `.tar.gz` (or `.tgz`) rather than an in-progress file. Keep the archive and matching mod files off-host. Backups contain sensitive server data and should be encrypted when moved outside trusted storage.
 2. Initialize a new instance of the same mode with `--restore path/to/archive.tgz`. The archive must contain the default `world/level.dat` and `server.properties`. This intentionally refuses unknown layouts. Preserve the same game and loader version when recovering a real world.
-3. Use the same Forge mod set in the new instance's mod folder. Forge archives include installed JARs and loader libraries; Vanilla archives omit JARs. Keep exact source mod versions separately and use only backups you created yourself. For older Forge archives that omitted JARs, generate a fresh archive with the current configuration.
+3. Use the same Forge mod set in the new instance's mod folder. Forge archives include installed JARs and loader libraries; Vanilla archives omit JARs. Keep exact source mod versions separately and use only backups you created yourself.
 4. Choose a free local game port, set the accepted EULA, then start the new instance. Confirm the game health check and inspect the new world's player state. Do not delete the original.
 5. Only after a successful recovery, stop the old instance and decide whether to reuse its port or leave both independent.
 
