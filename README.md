@@ -76,7 +76,7 @@ Change resource limits, maximum players, view distance and backup retention in t
 
 ## Backup and recovery
 
-Backups run every six hours by default, with 14 days of retention, and can also be started on demand. The backup service pauses automatic saving, flushes saved game data, archives it and resumes saving through private RCON. Mods and server JARs are excluded from the archive and must be retained separately. Server properties, configuration, world data and player state are included.
+Backups run every six hours by default, with 14 days of retention, and can also be started on demand. The backup service pauses automatic saving, flushes saved game data, archives it and resumes saving through private RCON. Vanilla backups omit downloaded JARs. Forge backups include the installed runtime libraries and mod files because the installer metadata depends on them. Both include server properties, configuration, world data and player state; keep your original mod folder separately as well. Never distribute backup archives.
 
 Restore to a **new instance**, never over a running server:
 
@@ -98,3 +98,4 @@ The restore tool rejects unsafe archive paths, links, missing world files and an
 Built from two early Minecraft Docker projects: [Vanilla 1.8.9 and Forge 1.12.2](legacy/README.md). Their original configuration snapshots are preserved for learning; the current deployment is independently configured and authenticated.
 
 This is an independent infrastructure project, not an official Minecraft product. It uses [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server) and [itzg/mc-backup](https://github.com/itzg/docker-mc-backup). Read the [Minecraft EULA](https://www.minecraft.net/en-us/eula) before launching a server.
+

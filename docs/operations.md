@@ -21,7 +21,7 @@ The whitelist stays enabled and online authentication is mandatory. Use the cons
 
 1. After an on-demand backup, inspect the backup directory in the instance. Use a completed `.tar.gz` (or `.tgz`) rather than an in-progress file. Keep the archive and matching mod files off-host. Backups contain sensitive server data and should be encrypted when moved outside trusted storage.
 2. Initialize a new instance of the same mode with `--restore path/to/archive.tgz`. The archive must contain the default `world/level.dat` and `server.properties`. This intentionally refuses unknown layouts. Preserve the same game and loader version when recovering a real world.
-3. Reinstall compatible mods from trusted sources in the new instance's mod folder. JARs do not travel in the backup, so retain exact mod versions independently.
+3. Use the same Forge mod set in the new instance's mod folder. Forge archives include installed JARs and loader libraries; Vanilla archives omit JARs. Keep exact source mod versions separately and use only backups you created yourself. For older Forge archives that omitted JARs, generate a fresh archive with the current configuration.
 4. Choose a free local game port, set the accepted EULA, then start the new instance. Confirm the game health check and inspect the new world's player state. Do not delete the original.
 5. Only after a successful recovery, stop the old instance and decide whether to reuse its port or leave both independent.
 
@@ -42,3 +42,4 @@ Backups coordinate Minecraft world saving through RCON. Mods that write independ
 - [itzg server: Forge setup](https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/forge/)
 - [itzg server: health checks](https://docker-minecraft-server.readthedocs.io/en/latest/misc/healthcheck/)
 - [itzg backup service: options and restoration](https://github.com/itzg/docker-mc-backup)
+

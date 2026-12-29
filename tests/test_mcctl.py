@@ -133,6 +133,15 @@ class Tests(unittest.TestCase):
         with patch("mcctl.subprocess.run") as run:
             with self.assertRaises(ValueError): mcctl.compose("one",["config","--quiet"])
             run.assert_not_called()
+    def test_restore_preserves_owner_execute_without_extra_permissions(self):
+        p=self.base/"executable.tgz"
+        with tarfile.open(p,"w:gz") as t:
+            for name, mode in (("server.properties",0o644),("world/level.dat",0o644),("run.sh",0o4777)):
+                member=tarfile.TarInfo(name);member.mode=mode;member.size=1
+                t.addfile(member,io.BytesIO(b"x"))
+        mcctl.init("restored","forge",p)
+        self.assertEqual((mcctl.instance("restored")/"data/run.sh").stat().st_mode & 0o7777,0o700)
+        self.assertEqual((mcctl.instance("restored")/"data/server.properties").stat().st_mode & 0o7777,0o600)
     def test_restore_keeps_existing_instance(self):
         mcctl.init("one", "forge")
         old=(mcctl.instance("one")/"secrets/rcon").read_text()

@@ -134,6 +134,11 @@ def main():
         assert scheduled.exists(), "Retention unexpectedly removed recent backup"
         manual = fresh.pop()
         print("PASS: manual backup and retention",manual.name)
+        with tarfile.open(manual,"r:gz") as archive:
+            members = archive.getnames()
+            if args.mode=="forge":
+                assert any(n.lstrip("./").startswith("libraries/") and n.endswith(".jar") for n in members), "Forge runtime libraries missing from archive"
+                print("PASS: Forge backup contains the runtime libraries referenced by its installation metadata")
         # Verify persistent state after down/up of original instance.
         call(name,"down","--timeout","120")
         call(name,"up","-d","--wait","--wait-timeout","600")
@@ -154,6 +159,11 @@ def main():
         security_checks(restored,25571)
         assert_score(restored,73)
         print("PASS:",args.mode,"scheduled backup, manual backup, retention, private network, restart persistence and independently booted recovery")
+    except Exception:
+        for item in created:
+            try: call(item,"logs","--no-color","--tail","60","mc","backups")
+            except Exception: pass
+        raise
     finally:
         for item in reversed(created):
             try:

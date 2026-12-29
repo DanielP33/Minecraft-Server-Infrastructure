@@ -7,3 +7,7 @@ services:
       FORGE_VERSION: "${FORGE_VERSION:-47.4.32}"
     volumes:
       - "${STATE_DIR}/mods:/mods:ro"
+  backups:
+    environment:
+      # Forge install metadata is inseparable from its runtime libraries.
+      EXCLUDES: "cache,logs,*.tmp,session.lock"

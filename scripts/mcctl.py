@@ -58,7 +58,7 @@ def restore_archive(archive, target):
                     dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
                     with source.extractfile(member) as inp, dest.open("xb") as out:
                         shutil.copyfileobj(inp, out)
-                    dest.chmod(0o600)
+                    dest.chmod(0o600 | (member.mode & stat.S_IXUSR))
         if not (target / "server.properties").is_file() or not (target / "world" / "level.dat").is_file():
             raise ValueError("Backup is missing server.properties or world/level.dat; expected this project's whole-data backup.")
     except BaseException:
