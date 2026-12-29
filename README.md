@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/server-hero.svg" width="100%" alt="Minecraft Server Infrastructure — vanilla, Forge, persistent worlds, backups and recovery">
+  <img src="assets/server-hero.svg" width="100%" alt="Minecraft Server Infrastructure - vanilla, Forge, persistent worlds, backups and recovery">
 </div>
 
 # Minecraft Server Infrastructure
