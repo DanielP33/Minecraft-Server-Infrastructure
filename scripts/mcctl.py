@@ -132,7 +132,7 @@ def read_settings(path):
         raise ValueError("MODE must be vanilla or forge.")
     return values
 
-def compose(name, args):
+def compose(name, args, *, capture=False):
     path = instance(name)
     values = read_settings(path)
     for folder in ("data", "backups", "secrets", "mods"):
@@ -156,7 +156,8 @@ def compose(name, args):
     if values["MODE"] == "forge":
         command.extend(["-f", str(ROOT / "compose.forge.yaml")])
     command.extend(args)
-    return subprocess.run(command, env=env, cwd=ROOT, check=True)
+    return subprocess.run(command, env=env, cwd=ROOT, check=True,
+                          capture_output=capture, text=capture)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -192,3 +193,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

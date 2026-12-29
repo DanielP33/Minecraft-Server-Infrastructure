@@ -92,6 +92,47 @@ class Tests(unittest.TestCase):
         for bad in ("STATE_DIR=/tmp\n","PORT=1234\n","BAD=1\n","MOTD=$HOME\n"):
             config.write_text(orig+bad)
             with self.assertRaises(ValueError): mcctl.read_settings(mcctl.instance("one"))
+    def test_duplicate_archive_member_rejected(self):
+        p=self.base/"duplicates.tgz"
+        with tarfile.open(p,"w:gz") as t:
+            for name in ("world/level.dat","./world/level.dat"):
+                member=tarfile.TarInfo(name)
+                member.size=1
+                t.addfile(member,io.BytesIO(b"x"))
+        with self.assertRaises(ValueError): mcctl.init("bad","vanilla",p)
+        self.assertFalse(mcctl.instance("bad").exists())
+    def test_special_file_rejected(self):
+        p=self.base/"fifo.tgz"
+        with tarfile.open(p,"w:gz") as t:
+            member=tarfile.TarInfo("fifo");member.type=tarfile.FIFOTYPE
+            t.addfile(member)
+        with self.assertRaises(ValueError): mcctl.init("bad","vanilla",p)
+        self.assertFalse(mcctl.instance("bad").exists())
+    def test_compose_uses_named_project_and_ignores_shell_overrides(self):
+        mcctl.init("forge-test","forge")
+        with patch.dict(os.environ,{"COMPOSE_PROJECT_NAME":"unrelated","EULA":"TRUE","STATE_DIR":"/wrong"}), patch("mcctl.os.getuid",return_value=1000), patch("mcctl.os.getgid",return_value=1000), patch("mcctl.subprocess.run") as run:
+            mcctl.compose("forge-test",["config","--quiet"])
+            command=run.call_args.args[0]
+            env=run.call_args.kwargs["env"]
+            self.assertIn("mc-forge-test",command)
+            self.assertIn(str(mcctl.ROOT/"compose.forge.yaml"),command)
+            self.assertNotIn("COMPOSE_PROJECT_NAME",env)
+            self.assertEqual(env["EULA"],"FALSE")
+            self.assertEqual(env["STATE_DIR"],str(mcctl.instance("forge-test")))
+    def test_secret_permissions_guard(self):
+        mcctl.init("one","vanilla")
+        (mcctl.instance("one")/"secrets/rcon").chmod(0o644)
+        with patch("mcctl.subprocess.run") as run:
+            with self.assertRaises(ValueError): mcctl.compose("one",["config","--quiet"])
+            run.assert_not_called()
+    def test_symlink_data_guard(self):
+        mcctl.init("one","vanilla")
+        data=mcctl.instance("one")/"data"; data.rmdir()
+        outside=self.base/"outside"; outside.mkdir()
+        data.symlink_to(outside,target_is_directory=True)
+        with patch("mcctl.subprocess.run") as run:
+            with self.assertRaises(ValueError): mcctl.compose("one",["config","--quiet"])
+            run.assert_not_called()
     def test_restore_keeps_existing_instance(self):
         mcctl.init("one", "forge")
         old=(mcctl.instance("one")/"secrets/rcon").read_text()
