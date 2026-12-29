@@ -82,8 +82,8 @@ Restore to a **new instance**, never over a running server:
 
 ```bash
 python3 scripts/mcctl.py vanilla backup
-# Choose the exact completed .tgz from state/vanilla/backups/.
-python3 scripts/mcctl.py recovered init --mode vanilla --restore "state/vanilla/backups/REPLACE-WITH-BACKUP-NAME.tgz"
+# Choose the exact completed .tar.gz from state/vanilla/backups/.
+python3 scripts/mcctl.py recovered init --mode vanilla --restore "state/vanilla/backups/REPLACE-WITH-BACKUP-NAME.tar.gz"
 
 # Review state/recovered/.env: choose a different PORT (e.g. 25567)
 # and review the same Minecraft version, set EULA=TRUE if accepted.

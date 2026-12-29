@@ -37,9 +37,10 @@ def main():
         rcon(name,"scoreboard","players","set","Fixture","recovery","42")
         rcon(name,"save-all","flush")
         call(name,"exec","-T","backups","backup","now")
-        backups=list((mcctl.instance(name)/"backups").glob("*.tgz"))
+        backup_dir=mcctl.instance(name)/"backups"
+        backups=sorted(p for p in backup_dir.iterdir() if p.is_file() and p.name.endswith((".tgz", ".tar.gz")))
         if len(backups)!=1:
-            raise RuntimeError(f"Expected one fresh .tgz backup; found {len(backups)}")
+            raise RuntimeError(f"Expected one fresh gzip-compressed tar backup; found {len(backups)}")
         print("Created backup:",backups[0].name)
         call(name,"down","--timeout","120")
         mcctl.init(restored,a.mode,backups[0]);created.append(restored)

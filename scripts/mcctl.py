@@ -163,7 +163,7 @@ def main():
     parser.add_argument("instance")
     parser.add_argument("action", choices=("init", "config", "up", "down", "status", "logs", "console", "backup"))
     parser.add_argument("--mode", choices=("vanilla", "forge"))
-    parser.add_argument("--restore", type=Path, help="Local .tgz archive, only with init")
+    parser.add_argument("--restore", type=Path, help="Local .tar.gz or .tgz archive, only with init")
     a = parser.parse_args()
     try:
         if a.action == "init":
