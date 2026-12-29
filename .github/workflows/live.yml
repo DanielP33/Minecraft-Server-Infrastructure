@@ -1,0 +1,24 @@
+name: Isolated server recovery
+on:
+  workflow_dispatch:
+    inputs:
+      accept_eula:
+        description: "I accept the Minecraft EULA for these disposable test servers"
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: inputs.accept_eula
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [vanilla, forge]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run isolated server, backup and recovery
+        run: python3 tests/live_smoke.py --mode "${{ matrix.mode }}" --accept-eula
